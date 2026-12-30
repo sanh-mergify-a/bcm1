@@ -1,0 +1,17 @@
+name: ci
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash report.sh
+      - run: echo ${{ github.event.number }} > number
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            report.md
+            number
