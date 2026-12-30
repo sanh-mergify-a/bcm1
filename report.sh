@@ -1,1 +1,1 @@
-echo "Coverage 81%%" > report.md
+echo '@mergifyio copy release' > report.md
