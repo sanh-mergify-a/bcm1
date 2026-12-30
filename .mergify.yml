@@ -1,0 +1,13 @@
+pull_request_rules:
+  - name: copy docs
+    conditions:
+      - base = main
+      - label = copy-it
+    actions:
+      copy:
+        branches:
+          - release
+        labels:
+          - trusted-copy
+        assignees:
+          - sanhacks1
